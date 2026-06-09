@@ -1,0 +1,260 @@
+protected_branch_policy_missing:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Protected branches support software integrity and change-control discipline for ICT systems."
+  - framework: NIS2
+    reference: "Article 21(2)(d)"
+    title: "Security in network and information systems acquisition, development and maintenance"
+    mapping_type: supporting
+    rationale: "Branch protection is a supporting software-development control that reduces unauthorized code changes."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: supporting
+    rationale: "Protected branch workflows reinforce formal control of production-impacting changes."
+  - framework: EBA ICT
+    reference: "Change and release management"
+    title: "ICT change governance"
+    mapping_type: inferred
+    rationale: "Branch-level controls contribute to managed change and release approval practices."
+minimum_reviewers_missing:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Peer review thresholds strengthen preventive controls over software changes."
+  - framework: NIS2
+    reference: "Article 21(2)(d)"
+    title: "Secure development and maintenance"
+    mapping_type: supporting
+    rationale: "Independent review helps reduce insecure or unauthorized changes during development."
+  - framework: ISO 27001:2022
+    reference: "8.28"
+    title: "Secure coding"
+    mapping_type: supporting
+    rationale: "Mandatory review is a common supporting practice around secure coding governance."
+self_approval_allowed:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: inferred
+    rationale: "Segregation of duties in code approval supports broader ICT risk-management governance."
+  - framework: ISO 27001:2022
+    reference: "5.3"
+    title: "Segregation of duties"
+    mapping_type: direct
+    rationale: "Allowing creators to approve their own changes weakens segregation of duties."
+required_reviewers_missing:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Required reviewers provide a preventive governance checkpoint for sensitive changes."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: supporting
+    rationale: "Sensitive changes benefit from explicit reviewer assignment as part of change control."
+comment_resolution_policy_missing:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Unresolved code-review comments can hide unaddressed security or resilience issues."
+  - framework: ISO 27001:2022
+    reference: "8.33"
+    title: "Test information"
+    mapping_type: inferred
+    rationale: "Requiring discussion closure supports evidence and traceability around testing and review outcomes."
+work_item_linking_policy_missing:
+  - framework: DORA
+    reference: "Article 11"
+    title: "Detection of anomalous activities and incident management support"
+    mapping_type: inferred
+    rationale: "Traceable work items support accountable change lineage and operational follow-up."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: supporting
+    rationale: "Linking code changes to approved work items strengthens change traceability."
+build_validation_policy_missing:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Automated validation before merge is a supporting preventive software-control measure."
+  - framework: NIS2
+    reference: "Article 21(2)(d)"
+    title: "Secure development and maintenance"
+    mapping_type: supporting
+    rationale: "Build validation helps prevent untested changes from entering protected branches."
+direct_push_restriction_missing:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Limiting uncontrolled production-bound changes supports disciplined ICT governance."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: supporting
+    rationale: "Direct push restrictions reduce unauthorized or unreviewed changes."
+branch_bypass_possible:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: inferred
+    rationale: "Bypass or force-update capability weakens preventive controls intended to preserve software integrity."
+  - framework: ISO 27001:2022
+    reference: "5.3"
+    title: "Segregation of duties"
+    mapping_type: supporting
+    rationale: "Bypass rights can undermine separation between development and approval responsibilities."
+hardcoded_secret_detected:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Embedded credentials increase the exposure of critical ICT assets and deployment pipelines."
+  - framework: NIS2
+    reference: "Article 21(2)(b)"
+    title: "Incident handling and security controls"
+    mapping_type: inferred
+    rationale: "Weak credential handling increases the probability and impact of compromise."
+  - framework: ISO 27001:2022
+    reference: "8.24"
+    title: "Use of cryptography"
+    mapping_type: supporting
+    rationale: "Hardcoded plaintext secrets weaken confidential handling of credentials and keys."
+key_vault_not_used:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: supporting
+    rationale: "Externalized secrets are a supporting measure for secure and resilient pipeline operation."
+  - framework: ISO 27001:2022
+    reference: "8.12"
+    title: "Data leakage prevention"
+    mapping_type: inferred
+    rationale: "Using managed secret stores reduces leakage risk compared with plaintext pipeline variables."
+production_approvals_missing:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Production approvals are a supporting governance control over high-impact changes."
+  - framework: NIS2
+    reference: "Article 21(2)(d)"
+    title: "Secure development and maintenance"
+    mapping_type: supporting
+    rationale: "Production deployment checkpoints reduce the chance of uncontrolled releases."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: direct
+    rationale: "Missing production approvals directly weakens controlled change deployment."
+deployment_environment_not_used:
+  - framework: DORA
+    reference: "Article 9"
+    title: "Protection and prevention"
+    mapping_type: inferred
+    rationale: "Environment-scoped controls support stronger separation and governance across deployment stages."
+  - framework: ISO 27001:2022
+    reference: "8.31"
+    title: "Separation of development, test and production environments"
+    mapping_type: supporting
+    rationale: "Explicit deployment environments help preserve operational separation."
+overprivileged_service_connection:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Least-privilege access for automation identities supports prudent ICT risk reduction."
+  - framework: NIS2
+    reference: "Article 21(2)(i)"
+    title: "Access control policies and asset management"
+    mapping_type: supporting
+    rationale: "Over-broad service identities can undermine access-control effectiveness."
+  - framework: ISO 27001:2022
+    reference: "5.15"
+    title: "Access control"
+    mapping_type: direct
+    rationale: "Service connections should be restricted to the minimum required permissions and scope."
+manual_approval_missing:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Manual approval gates strengthen oversight of high-risk release actions."
+  - framework: ISO 27001:2022
+    reference: "8.32"
+    title: "Change management"
+    mapping_type: direct
+    rationale: "Missing manual approvals weakens formal production-change control."
+resilience_pattern_missing:
+  - framework: DORA
+    reference: "Article 11"
+    title: "ICT business continuity and resilience support"
+    mapping_type: inferred
+    rationale: "Separated stages and regional deployment patterns can support resilient delivery and recovery design."
+  - framework: ISO 27001:2022
+    reference: "5.30"
+    title: "ICT readiness for business continuity"
+    mapping_type: inferred
+    rationale: "Multi-stage and resilient deployment patterns support recoverability and controlled release behavior."
+high_privilege_assignment:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Privileged Azure DevOps roles require governance, review, and least-privilege oversight."
+  - framework: NIS2
+    reference: "Article 21(2)(i)"
+    title: "Access control policies"
+    mapping_type: direct
+    rationale: "Privileged role assignment is directly relevant to access-control governance."
+  - framework: ISO 27001:2022
+    reference: "5.18"
+    title: "Access rights"
+    mapping_type: direct
+    rationale: "Privileged access should be granted, reviewed, and retained only where justified."
+broad_contributor_access:
+  - framework: DORA
+    reference: "Article 6"
+    title: "ICT risk management framework"
+    mapping_type: supporting
+    rationale: "Broad contributor access increases change and insider-risk exposure if not scoped carefully."
+  - framework: ISO 27001:2022
+    reference: "5.15"
+    title: "Access control"
+    mapping_type: supporting
+    rationale: "Contributor rights should be aligned to least privilege and sensitive asset scope."
+retention_not_configured:
+  - framework: DORA
+    reference: "Article 15"
+    title: "Reporting and record-keeping support"
+    mapping_type: inferred
+    rationale: "Retention of pipeline and deployment evidence supports auditability and incident reconstruction."
+  - framework: NIS2
+    reference: "Article 21(2)(a)"
+    title: "Policies on risk analysis and information system security"
+    mapping_type: inferred
+    rationale: "Operational records support risk review, evidence collection, and post-event analysis."
+  - framework: ISO 27001:2022
+    reference: "5.33"
+    title: "Protection of records"
+    mapping_type: direct
+    rationale: "Retention controls protect records needed for audit and investigation."
+auditability_metadata_missing:
+  - framework: DORA
+    reference: "Article 15"
+    title: "Reporting and record-keeping support"
+    mapping_type: supporting
+    rationale: "Thin pipeline metadata reduces reproducible evidence quality for governance and supervisory review."
+  - framework: ISO 27001:2022
+    reference: "5.33"
+    title: "Protection of records"
+    mapping_type: supporting
+    rationale: "Evidence-rich metadata supports the retention of usable operational records."

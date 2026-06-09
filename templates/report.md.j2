@@ -1,0 +1,64 @@
+# DORA DevOps Scanner Report
+
+- Scanner: `{{ scan.metadata.scanner_name }} {{ scan.metadata.scanner_version }}`
+- Scanned at: `{{ scan.metadata.scanned_at }}`
+- Azure DevOps org: `{{ scan.metadata.org_url }}`
+- Azure DevOps project: `{{ scan.metadata.project }}`
+- Sample data: `{{ scan.metadata.sample_data }}`
+- Total findings: `{{ scan.summary.total_findings }}`
+
+## Summary
+
+### By severity
+{% for severity, count in scan.summary.by_severity.items() %}
+- {{ severity }}: {{ count }}
+{% endfor %}
+
+### By status
+{% for status, count in scan.summary.by_status.items() %}
+- {{ status }}: {{ count }}
+{% endfor %}
+
+### By category
+{% for category, count in scan.summary.by_category.items() %}
+- {{ category }}: {{ count }}
+{% endfor %}
+
+## Findings
+
+{% for finding in scan.findings %}
+### {{ loop.index }}. {{ finding.title }}
+
+- Finding ID: `{{ finding.finding_id }}`
+- Check ID: `{{ finding.check_id }}`
+- Severity: `{{ finding.severity.value }}`
+- Status: `{{ finding.status.value }}`
+- Category: `{{ finding.category }}`
+- Resource: `{{ finding.resource.resource_type }} / {{ finding.resource.name }}`
+- Best effort: `{{ finding.best_effort }}`
+
+{{ finding.description }}
+
+#### Raw evidence
+{% for evidence in finding.evidence %}
+- `{{ evidence.source }}`{% if evidence.endpoint %} via `{{ evidence.endpoint }}`{% endif %}: {{ evidence.detail }}
+{% endfor %}
+
+{% if finding.mappings %}
+#### Compliance mapping
+{% for mapping in finding.mappings %}
+- {{ mapping.framework }} `{{ mapping.reference }}` | {{ mapping.mapping_type.value }} | {{ mapping.title }}: {{ mapping.rationale }}
+{% endfor %}
+{% endif %}
+
+{% if finding.ai_enrichment %}
+#### AI-generated enrichment
+AI-generated content below supplements the deterministic scan evidence and is not source-of-truth.
+
+- Risk: {{ finding.ai_enrichment.risk_description }}
+- Remediation: {{ finding.ai_enrichment.remediation_recommendation }}
+- Auditor summary: {{ finding.ai_enrichment.auditor_evidence_summary }}
+- Management summary: {{ finding.ai_enrichment.management_summary }}
+{% endif %}
+
+{% endfor %}

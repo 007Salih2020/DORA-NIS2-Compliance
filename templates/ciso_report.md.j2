@@ -1,0 +1,37 @@
+# Executive Summary: Azure DevOps DORA / NIS2 Posture
+
+- Organization: `{{ scan.metadata.org_url }}`
+- Project: `{{ scan.metadata.project }}`
+- Scan date: `{{ scan.metadata.scanned_at }}`
+- Findings: `{{ scan.summary.total_findings }}`
+
+## Headline view
+
+{% for severity, count in scan.summary.by_severity.items() %}
+- {{ severity }} findings: {{ count }}
+{% endfor %}
+
+## Executive assessment
+
+The current Azure DevOps control posture shows the strongest concentration of exposure in repository governance, pipeline secret handling, and production deployment approvals. Findings were produced from deterministic API inspection first, then optionally enriched with AI-generated narrative where configured.
+
+## Top issues for immediate action
+
+{% for finding in top_findings %}
+### {{ loop.index }}. {{ finding.title }}
+- Severity: `{{ finding.severity.value }}`
+- Resource: `{{ finding.resource.name }}`
+- Why it matters: {{ finding.ai_enrichment.management_summary if finding.ai_enrichment else finding.description }}
+{% endfor %}
+
+## Recommended action plan
+
+1. Raise branch-governance baselines on all production-bound branches.
+2. Remove plaintext secrets from pipeline and variable definitions; prefer Key Vault-backed retrieval.
+3. Enforce manual approvals and environment checks for all production deployments.
+4. Review privileged Azure DevOps role assignments and service connection scope.
+5. Preserve evidence with retention settings and repeat scans on a scheduled basis.
+
+## Board-level note
+
+This report is intended for executive oversight. It should be paired with the full technical report for evidence detail, exact API observations, and control mappings.
